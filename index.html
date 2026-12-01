@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suporte Remoto - ASM</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            background: #ffffff;
+            max-width: 480px;
+            width: 100%;
+            padding: 36px 28px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+        .logo {
+            font-size: 32px;
+            font-weight: 800;
+            color: #0d6efd;
+            letter-spacing: 1.5px;
+            margin-bottom: 6px;
+        }
+        .domain {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+        h1 {
+            font-size: 20px;
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+        p.subtitle {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 28px;
+            line-height: 1.5;
+        }
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 30px;
+        }
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            transition: transform 0.15s ease, background-color 0.2s ease;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        .btn-windows {
+            background-color: #0d6efd;
+            color: #ffffff;
+        }
+        .btn-windows:hover {
+            background-color: #0b5ed7;
+        }
+        .btn-android {
+            background-color: #198754;
+            color: #ffffff;
+        }
+        .btn-android:hover {
+            background-color: #157347;
+        }
+        .qr-section {
+            border-top: 1px solid #e2e8f0;
+            padding-top: 24px;
+        }
+        .qr-section h2 {
+            font-size: 15px;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+        .qr-section p {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 16px;
+            line-height: 1.4;
+        }
+        .qr-box {
+            display: inline-block;
+            padding: 14px;
+            background: #fff;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+        }
+        #qrcode {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .footer {
+            margin-top: 24px;
+            font-size: 12px;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="logo">ASM</div>
+    <div class="domain">asm.com.br</div>
+    <h1>Acesso Remoto e Suporte</h1>
+    <p class="subtitle">Escolha o seu sistema abaixo para baixar o aplicativo de suporte técnico da ASM.</p>
+
+    <div class="btn-group">
+        <!-- SUBSTITUA O HREF PELO LINK DO SEU RELEASE NO GITHUB -->
+        <a href="https://github.com/AlwaysSM/asm.github.io/releases/download/v1.0/rustdesk-host.170.245.110.16.key.ETrChSpeON7eSVQWwYN4FJWG6BS7ZDRQJIUvwFDE0xg.exe" 
+           download="rustdesk-host=170.245.110.16,key=ETrChSpeON7eSVQWwYN4FJWG6BS7ZDRQJIUvwFDE0xg=.exe" 
+           class="btn btn-windows">
+            💻 Baixar Windows
+        </a>
+
+        <!-- SUBSTITUA O HREF PELO LINK DO APK NO GITHUB RELEASES -->
+        <a href="https://github.com/AlwaysSM/asm.github.io/releases/download/v1.0/rustdesk-1.5.3-universal-signed.apk" 
+           download="rustdesk-asm-android.apk" 
+           class="btn btn-android">
+            📱 Baixar Android
+        </a>
+    </div>
+
+    <div class="qr-section">
+        <h2>Configuração Rápida (Android)</h2>
+        <p>Após instalar no celular, abra o app, toque em <strong>Configurações &gt; Servidor de ID/Relay</strong> e aponte a câmera para o QR Code abaixo:</p>
+        <div class="qr-box">
+            <img src="config_host_android.png" alt="QR Code ASM" width="200" height="200" style="display: block;">
+        </div>
+    </div>
+
+    <div class="footer">
+        &copy; 2026 ASM (asm.com.br) - Suporte Técnico
+    </div>
+</div>
+
+<script>
+// Gerador leve de QR Code em JavaScript puro (100% offline, sem depender de APIs externas)
+(function() {
+    const qrData = 'config={"host":"170.245.110.16","key":"ETrChSpeON7eSVQWwYN4FJWG6BS7ZDRQJIUvwFDE0xg="}';
+
+    // Implementação compacta de QR Code (Byte mode, ECC Level M, Version 5 - 37x37)
+    function generateQR(text) {
+        const size = 37; // Version 5 (capacity 84 bytes at ECC M)
+        const matrix = Array.from({ length: size }, () => Array(size).fill(null));
+        const isFunction = Array.from({ length: size }, () => Array(size).fill(false));
+
+        function setModule(r, c, val) {
+            if (r >= 0 && r < size && c >= 0 && c < size) {
+                matrix[r][c] = val;
+                isFunction[r][c] = true;
+            }
+        }
+
+        function drawFinder(r, c) {
+            for (let dr = -1; dr <= 7; dr++) {
+                for (let dc = -1; dc <= 7; dc++) {
+                    const rr = r + dr, cc = c + dc;
+                    if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+                    const inOuter = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+                    const inInner = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+                    const onBorder = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+                    setModule(rr, cc, inOuter && (onBorder || inInner));
+                }
+            }
+        }
+
+        function drawAlignment(r, c) {
+            for (let dr = -2; dr <= 2; dr++) {
+                for (let dc = -2; dc <= 2; dc++) {
+                    const onBorder = Math.abs(dr) === 2 || Math.abs(dc) === 2;
+                    const isCenter = dr === 0 && dc === 0;
+                    setModule(r + dr, c + dc, onBorder || isCenter);
+                }
+            }
+        }
+
+        drawFinder(0, 0);
+        drawFinder(0, size - 7);
+        drawFinder(size - 7, 0);
+        drawAlignment(30, 30);
+
+        for (let i = 8; i < size - 8; i++) {
+            setModule(6, i, i % 2 === 0);
+            setModule(i, 6, i % 2 === 0);
+        }
+
+        // Format info placeholders
+        for (let i = 0; i < 9; i++) {
+            if (i !== 6) {
+                setModule(8, i, false);
+                setModule(i, 8, false);
+            }
+        }
+        for (let i = 0; i < 8; i++) {
+            setModule(8, size - 1 - i, false);
+            setModule(size - 1 - i, 8, false);
+        }
+        setModule(size - 8, 8, true);
+
+        // Encode bytes (Mode 0100 = Byte, Count = 8 bits)
+        const bytes = new TextEncoder().encode(text);
+        const bits = [];
+        function pushBits(val, len) {
+            for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1);
+        }
+        pushBits(0b0100, 4);
+        pushBits(bytes.length, 8);
+        for (const b of bytes) pushBits(b, 8);
+        pushBits(0, Math.min(4, 86 * 8 - bits.length));
+        while (bits.length % 8 !== 0) bits.push(0);
+        const padBytes = [0xEC, 0x11];
+        let padIdx = 0;
+        while (bits.length < 86 * 8) {
+            pushBits(padBytes[padIdx % 2], 8);
+            padIdx++;
+        }
+
+        const dataCodewords = [];
+        for (let i = 0; i < bits.length; i += 8) {
+            let b = 0;
+            for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+            dataCodewords.push(b);
+        }
+
+        // Reed-Solomon GF(256)
+        const exp = new Uint8Array(512), log = new Uint8Array(256);
+        let x = 1;
+        for (let i = 0; i < 255; i++) {
+            exp[i] = x;
+            log[x] = i;
+            x = (x << 1) ^ (x & 0x80 ? 0x11D : 0);
+        }
+        for (let i = 255; i < 512; i++) exp[i] = exp[i - 255];
+
+        function gfMul(a, b) {
+            return (a === 0 || b === 0) ? 0 : exp[log[a] + log[b]];
+        }
+
+        function rsGenerator(degree) {
+            let poly = [1];
+            for (let i = 0; i < degree; i++) {
+                const next = new Array(poly.length + 1).fill(0);
+                for (let j = 0; j < poly.length; j++) {
+                    next[j] ^= poly[j];
+                    next[j + 1] ^= gfMul(poly[j], exp[i]);
+                }
+                poly = next;
+            }
+            return poly;
+        }
+
+        function rsRemainder(data, ecLen) {
+            const gen = rsGenerator(ecLen);
+            const res = data.concat(new Array(ecLen).fill(0));
+            for (let i = 0; i < data.length; i++) {
+                const factor = res[i];
+                if (factor !== 0) {
+                    for (let j = 0; j < gen.length; j++) {
+                        res[i + j] ^= gfMul(gen[j], factor);
+                    }
+                }
+            }
+            return res.slice(data.length);
+        }
+
+        // Version 5-M: 2 blocks of 43 data codewords + 24 EC codewords each
+        const b1 = dataCodewords.slice(0, 43);
+        const b2 = dataCodewords.slice(43, 86);
+        const ec1 = rsRemainder(b1, 24);
+        const ec2 = rsRemainder(b2, 24);
+
+        const finalCodewords = [];
+        for (let i = 0; i < 43; i++) {
+            finalCodewords.push(b1[i], b2[i]);
+        }
+        for (let i = 0; i < 24; i++) {
+            finalCodewords.push(ec1[i], ec2[i]);
+        }
+
+        const allBits = [];
+        for (const cw of finalCodewords) {
+            for (let i = 7; i >= 0; i--) allBits.push((cw >>> i) & 1);
+        }
+        for (let i = 0; i < 7; i++) allBits.push(0); // Version 5 remainder bits
+
+        // Place bits with mask pattern 0: (r + c) % 2 === 0
+        let bitIdx = 0;
+        let upward = true;
+        for (let right = size - 1; right >= 1; right -= 2) {
+            if (right === 6) right = 5;
+            for (let vert = 0; vert < size; vert++) {
+                const r = upward ? size - 1 - vert : vert;
+                for (let j = 0; j < 2; j++) {
+                    const c = right - j;
+                    if (!isFunction[r][c]) {
+                        const bit = bitIdx < allBits.length ? allBits[bitIdx++] : 0;
+                        const mask = (r + c) % 2 === 0;
+                        matrix[r][c] = Boolean(bit ^ (mask ? 1 : 0));
+                    }
+                }
+            }
+            upward = !upward;
+        }
+
+        // Format info for ECC M (00) + Mask 0 (000) -> 0x5412
+        const fmt = 0x5412;
+        for (let i = 0; i <= 5; i++) setModule(8, i, Boolean((fmt >>> i) & 1));
+        setModule(8, 7, Boolean((fmt >>> 6) & 1));
+        setModule(8, 8, Boolean((fmt >>> 7) & 1));
+        setModule(7, 8, Boolean((fmt >>> 8) & 1));
+        for (let i = 9; i < 15; i++) setModule(14 - i, 8, Boolean((fmt >>> i) & 1));
+
+        for (let i = 0; i < 8; i++) setModule(size - 1 - i, 8, Boolean((fmt >>> i) & 1));
+        for (let i = 8; i < 15; i++) setModule(8, size - 15 + i, Boolean((fmt >>> i) & 1));
+
+        return matrix;
+    }
+
+    const matrix = generateQR(qrData);
+    const canvas = document.getElementById('qr-canvas');
+    const ctx = canvas.getContext('2d');
+    const quietZone = 2;
+    const totalModules = matrix.length + quietZone * 2;
+    const scale = Math.floor(canvas.width / totalModules);
+    const actualSize = totalModules * scale;
+    canvas.width = actualSize;
+    canvas.height = actualSize;
+
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, actualSize, actualSize);
+    ctx.fillStyle = '#000000';
+
+    for (let r = 0; r < matrix.length; r++) {
+        for (let c = 0; c < matrix.length; c++) {
+            if (matrix[r][c]) {
+                ctx.fillRect((c + quietZone) * scale, (r + quietZone) * scale, scale, scale);
+            }
+        }
+    }
+})();
+</script>
+
+</body>
+</html>
