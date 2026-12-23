@@ -22,12 +22,66 @@
         }
         .container {
             background: #ffffff;
-            max-width: 480px;
+            max-width: 560px;
             width: 100%;
-            padding: 36px 28px;
-            border-radius: 12px;
+            padding: 28px 22px;
+            border-radius: 16px;
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
             text-align: center;
+        }
+        .environment-frame {
+            border-radius: 14px;
+            padding: 22px 18px;
+            text-align: center;
+        }
+        .windows-frame {
+            background: #173c68;
+            color: #ffffff;
+            margin-top: 22px;
+        }
+        .android-frame {
+            background: #176344;
+            color: #ffffff;
+            margin-top: 16px;
+        }
+        .frame-heading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 19px;
+            font-weight: 750;
+            letter-spacing: .8px;
+            margin-bottom: 7px;
+        }
+        .frame-description {
+            color: rgba(255,255,255,.82);
+            font-size: 13px;
+            line-height: 1.45;
+            margin-bottom: 18px;
+        }
+        .environment-frame .btn-group { margin-bottom: 12px; }
+        .windows-frame .btn-tutorial {
+            background: #e8f1ff;
+            color: #173c68;
+            border: 1px solid #c8dcff;
+        }
+        .windows-frame .download-tip {
+            color: rgba(255,255,255,.82);
+            margin: 12px 0 0;
+        }
+        .android-frame .qr-section {
+            border-top: 1px solid rgba(255,255,255,.25);
+            padding-top: 19px;
+            margin-top: 18px;
+        }
+        .android-frame .qr-section h2,
+        .android-frame .qr-section p { color: #ffffff; }
+        .android-frame .qr-box { border: 1px solid #d1fae5; }
+        .environment-frame .btn { width: 100%; }
+        @media (max-width: 520px) {
+            .container { padding: 22px 14px; }
+            .environment-frame { padding: 20px 14px; }
         }
         .logo {
             font-size: 32px;
@@ -188,35 +242,42 @@
     <h1>Acesso Remoto e Suporte</h1>
     <p class="subtitle">Escolha o seu sistema abaixo para baixar o aplicativo de suporte técnico da ASM.</p>
 
-    <!-- Windows: download seguido do tutorial de instalação -->
-    <div class="btn-group">
-        <!-- SUBSTITUA O HREF PELO LINK DO SEU RELEASE NO GITHUB -->
-        <a href="https://github.com/AlwaysSM/asm.github.io/releases/download/v1.0/rustdesk-install.exe" 
-           download="rustdesk-install.exe" 
-           class="btn btn-windows">
-            💻 Baixar em Windows
-        </a>
-        <button type="button" class="btn btn-tutorial" id="openTutorial">📖 Como instalar o RustDesk no Windows?</button>
-    </div>
-    <p class="download-tip">Não encontrou o arquivo depois de baixar? Pressione <strong>Ctrl + J</strong> para abrir os downloads do navegador e localizar o instalador.</p>
-
-    <!-- Android: download seguido do QR Code de configuração -->
-    <div class="btn-group">
-        <!-- SUBSTITUA O HREF PELO LINK DO APK NO GITHUB RELEASES -->
-        <a href="https://github.com/AlwaysSM/asm.github.io/releases/download/v1.0/rustdesk-1.5.3-universal-signed.apk" 
-           download="rustdesk-asm-android.apk" 
-           class="btn btn-android">
-            📱 Baixar em Android
-        </a>
-    </div>
-
-    <div class="qr-section">
-        <h2>Configuração Rápida (Android)</h2>
-        <p>Após instalar no celular, abra o app, toque em <strong>Configurações &gt; Clique no Icone de Leitura no canto superior direito </strong> e aponte a câmera para o QR Code abaixo:</p>
-        <div class="qr-box">
-            <img src="config_host_android.png" alt="QR Code ASM" width="200" height="200" style="display: block;">
+    <!-- Painel Windows: download e tutorial de instalação -->
+    <section class="environment-frame windows-frame" aria-labelledby="windowsHeading">
+        <h2 class="frame-heading" id="windowsHeading">💻 AMBIENTE WINDOWS</h2>
+        <p class="frame-description">Download e instruções para instalar o RustDesk no computador.</p>
+        <div class="btn-group">
+            <!-- Link do instalador Windows no GitHub Releases -->
+            <a href="https://github.com/AlwaysSM/asm.github.io/releases/download/v1.0/rustdesk-install.exe"
+               download="rustdesk-install.exe"
+               class="btn btn-windows">
+                💻 Baixar em Windows
+            </a>
+            <button type="button" class="btn btn-tutorial" id="openTutorial">📖 Como instalar o RustDesk no Windows?</button>
         </div>
-    </div>
+        <p class="download-tip">Não encontrou o arquivo depois de baixar? Pressione <strong>Ctrl + J</strong> para abrir os downloads do navegador e localizar o instalador.</p>
+    </section>
+
+    <!-- Painel Android: download e configuração por QR Code -->
+    <section class="environment-frame android-frame" aria-labelledby="androidHeading">
+        <h2 class="frame-heading" id="androidHeading">📱 AMBIENTE ANDROID</h2>
+        <p class="frame-description">Download do aplicativo e configuração rápida no celular.</p>
+        <div class="btn-group">
+            <!-- Link do APK Android no GitHub Releases -->
+            <a href="https://github.com/AlwaysSM/asm.github.io/releases/download/v1.0/rustdesk-1.5.3-universal-signed.apk"
+               download="rustdesk-asm-android.apk"
+               class="btn btn-android">
+                📱 Baixar em Android
+            </a>
+        </div>
+        <div class="qr-section">
+            <h2>Configuração Rápida (Android)</h2>
+            <p>Após instalar no celular, abra o app, toque em <strong>Configurações &gt; Clique no Icone de Leitura no canto superior direito</strong> e aponte a câmera para o QR Code abaixo:</p>
+            <div class="qr-box">
+                <img src="config_host_android.png" alt="QR Code ASM" width="200" height="200" style="display: block;">
+            </div>
+        </div>
+    </section>
 
     <div class="footer">
         <a href="https://www.alwayssystem.com.br" target="_blank" rel="noopener noreferrer">www.alwayssystem.com.br</a>
