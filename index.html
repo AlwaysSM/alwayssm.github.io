@@ -88,6 +88,56 @@
         .btn-android:hover {
             background-color: #157347;
         }
+        .btn-tutorial {
+            background: #eef4ff;
+            color: #1456a0;
+            border: 1px solid #c8dcff;
+            cursor: pointer;
+            width: 100%;
+        }
+        .btn-tutorial:hover { background: #e1edff; }
+        .download-tip {
+            margin-top: -14px;
+            margin-bottom: 26px;
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.45;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(15, 23, 42, .72);
+            padding: 18px;
+            overflow-y: auto;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal.open { display: flex; }
+        .modal-card {
+            background: #fff;
+            width: min(720px, 100%);
+            max-height: 94vh;
+            overflow-y: auto;
+            border-radius: 14px;
+            padding: 22px;
+            text-align: left;
+            position: relative;
+        }
+        .modal-head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:8px; }
+        .modal-head h2 { font-size:20px; color:#1e293b; }
+        .close-modal { border:0; background:#eef2f7; border-radius:8px; padding:8px 12px; cursor:pointer; font-size:18px; }
+        .step-count { color:#64748b; font-size:13px; margin:8px 0 12px; }
+        .step-title { font-size:18px; color:#1e293b; margin-bottom:8px; }
+        .step-description { color:#475569; font-size:14px; line-height:1.5; margin-bottom:14px; }
+        .step-image { display:block; width:100%; max-height:58vh; object-fit:contain; background:#f8fafc; border:1px solid #e2e8f0; border-radius:9px; }
+        .step-controls { display:flex; justify-content:space-between; gap:10px; margin-top:16px; }
+        .step-controls button { border:0; border-radius:8px; padding:11px 16px; cursor:pointer; font-weight:600; }
+        .step-controls button:disabled { opacity:.4; cursor:not-allowed; }
+        .step-prev { background:#e9eef5; color:#334155; }
+        .step-next { background:#0d6efd; color:#fff; }
+        @media (max-width: 520px) { .modal-card { padding:16px; } .modal-head h2 { font-size:17px; } }
         .qr-section {
             border-top: 1px solid #e2e8f0;
             padding-top: 24px;
@@ -140,19 +190,21 @@
 
     <div class="btn-group">
         <!-- SUBSTITUA O HREF PELO LINK DO SEU RELEASE NO GITHUB -->
-        <a href="https://github.com/AlwaysSM/asm.github.io/releases/download/v1.0/rustdesk-install.exe" 
-           download="rustdesk-install.exe" 
+        <a href="https://github.com/AlwaysSM/asm.github.io/releases/download/v1.0/rustdesk.exe" 
+           download="rustdesk.exe" 
            class="btn btn-windows">
-            💻 Baixar em Windows
+            💻 Baixar Windows
         </a>
 
         <!-- SUBSTITUA O HREF PELO LINK DO APK NO GITHUB RELEASES -->
         <a href="https://github.com/AlwaysSM/asm.github.io/releases/download/v1.0/rustdesk-1.5.3-universal-signed.apk" 
            download="rustdesk-asm-android.apk" 
            class="btn btn-android">
-            📱 Baixar em Android
+            📱 Baixar Android
         </a>
     </div>
+    <p class="download-tip">Não encontrou o arquivo depois de baixar? Pressione <strong>Ctrl + J</strong> para abrir os downloads do navegador e localizar o instalador.</p>
+    <button type="button" class="btn btn-tutorial" id="openTutorial">📖 Como instalar o RustDesk?</button>
 
     <div class="qr-section">
         <h2>Configuração Rápida (Android)</h2>
@@ -166,6 +218,54 @@
         <a href="https://www.alwayssystem.com.br" target="_blank" rel="noopener noreferrer">www.alwayssystem.com.br</a>
     </div>
 </div>
+
+<div class="modal" id="tutorialModal" role="dialog" aria-modal="true" aria-labelledby="tutorialHeading">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="tutorialHeading">Como instalar o RustDesk</h2>
+      <button class="close-modal" id="closeTutorial" aria-label="Fechar tutorial">✕</button>
+    </div>
+    <p class="step-count" id="stepCount">Passo 1 de 4</p>
+    <h3 class="step-title" id="stepTitle">Clique em Mais informações</h3>
+    <p class="step-description" id="stepDescription">Na janela “O Windows protegeu o computador”, clique em “Mais informações” para visualizar a opção de continuar.</p>
+    <img class="step-image" id="stepImage" src="images/tutorial-01-mais-informacoes.webp" alt="Passo 1 do tutorial de instalação do RustDesk">
+    <div class="step-controls">
+      <button type="button" class="step-prev" id="prevStep" disabled>Voltar</button>
+      <button type="button" class="step-next" id="nextStep">Próximo</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const steps = [
+    { title: 'Clique em Mais informações', description: 'Na janela “O Windows protegeu o computador”, clique em “Mais informações” para visualizar a opção de continuar.', image: 'images/tutorial-01-mais-informacoes.webp' },
+    { title: 'Clique em Executar assim mesmo', description: 'Confira se o aplicativo indicado é rustdesk-install.exe e, se o download veio do site oficial, clique em “Executar assim mesmo”.', image: 'images/tutorial-02-executar-assim-mesmo.webp' },
+    { title: 'Clique em Aceitar e Instalar', description: 'Na tela de instalação do RustDesk, revise as opções e clique em “Aceitar e Instalar”.', image: 'images/tutorial-03-aceitar-instalar.webp' },
+    { title: 'Autorize no Controle de Conta de Usuário', description: 'Quando o Windows perguntar se deseja permitir que o aplicativo faça alterações no dispositivo, clique em “Sim” para continuar a instalação que você iniciou.', image: 'images/tutorial-04-uac.webp' }
+  ];
+  let current = 0;
+  const modal = document.getElementById('tutorialModal');
+  const title = document.getElementById('stepTitle');
+  const desc = document.getElementById('stepDescription');
+  const img = document.getElementById('stepImage');
+  const count = document.getElementById('stepCount');
+  const prev = document.getElementById('prevStep');
+  const next = document.getElementById('nextStep');
+  function render() {
+    const s = steps[current]; title.textContent = s.title; desc.textContent = s.description;
+    img.src = s.image; img.alt = `Passo ${current + 1}: ${s.title}`;
+    count.textContent = `Passo ${current + 1} de ${steps.length}`;
+    prev.disabled = current === 0; next.textContent = current === steps.length - 1 ? 'Concluir' : 'Próximo';
+  }
+  document.getElementById('openTutorial').addEventListener('click', () => { current = 0; render(); modal.classList.add('open'); });
+  document.getElementById('closeTutorial').addEventListener('click', () => modal.classList.remove('open'));
+  prev.addEventListener('click', () => { if (current > 0) { current--; render(); } });
+  next.addEventListener('click', () => { if (current < steps.length - 1) { current++; render(); } else modal.classList.remove('open'); });
+  modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') modal.classList.remove('open'); });
+})();
+</script>
 
 </body>
 </html>
