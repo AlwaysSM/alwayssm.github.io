@@ -213,6 +213,32 @@
             background: #fff;
             border: 1px solid #cbd5e1;
             border-radius: 10px;
+            flex: 0 0 auto;
+        }
+        .qr-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .btn-qr-download {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 16px;
+            border-radius: 8px;
+            background: #e8fff3;
+            color: #145c3e;
+            border: 1px solid #b7ebcf;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 650;
+            transition: transform .15s ease, background-color .2s ease;
+        }
+        .btn-qr-download:hover {
+            background: #d5f8e5;
+            transform: translateY(-2px);
         }
         #qrcode {
             display: flex;
@@ -272,9 +298,12 @@
         </div>
         <div class="qr-section">
             <h2>Configuração Rápida (Android)</h2>
-            <p>Após instalar no celular, abra o app, toque em <strong>Configurações &gt; Clique no Icone de Leitura no canto superior direito</strong> e aponte a câmera para o QR Code abaixo:</p>
-            <div class="qr-box">
-                <img src="config_host_android.png" alt="QR Code ASM" width="200" height="200" style="display: block;">
+            <p>Após instalar no celular, abra o app, toque em <strong>Configurações &gt; Clique no Icone de Leitura no canto superior direito</strong> e aponte a câmera para o QR Code abaixo. Está acessando esta página pelo próprio celular? Abra o site em um computador ou em outro celular para ler o QR Code. Você também pode baixar a imagem e mostrá-la em outra tela.</p>
+            <div class="qr-content">
+                <div class="qr-box">
+                    <img src="config_host_android.png" alt="QR Code ASM" width="200" height="200" style="display: block;">
+                </div>
+                <a class="btn-qr-download" href="config_host_android.png" download="config_host_android.png">⬇️ Baixar imagem do QR Code</a>
             </div>
         </div>
     </section>
